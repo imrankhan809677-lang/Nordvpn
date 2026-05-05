@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account and VPN subscription details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "credits": { "type": "number" },
+        "subscriptionType": { "type": "string", "enum": ["free", "premium"] },
+        "lastConnectedAt": { "type": "string", "format": "date-time" },
+        "favoriteServers": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email"]
+    },
+    "ConnectionLog": {
+      "title": "Connection Log",
+      "description": "History of user VPN connections",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "serverId": { "type": "string" },
+        "serverName": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "duration": { "type": "number" },
+        "bandwidthUsed": { "type": "number" },
+        "ipAddress": { "type": "string" }
+      },
+      "required": ["userId", "serverId", "startTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Root user documents"
+    },
+    "/connections/{connectionId}": {
+      "schema": "ConnectionLog",
+      "description": "Global connection logs"
+    }
+  }
+}
